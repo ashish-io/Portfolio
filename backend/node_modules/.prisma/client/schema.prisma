@@ -1,0 +1,57 @@
+// ============================================
+// Prisma Schema for Portfolio Database
+// ============================================
+// This schema maps to the PostgreSQL tables
+// created by init.sql.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Skills table — stores developer skills with proficiency level
+model Skill {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(100)
+  level     String   @db.VarChar(50)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("skills")
+}
+
+/// Projects table — stores portfolio project entries
+model Project {
+  id          Int      @id @default(autoincrement())
+  title       String   @db.VarChar(200)
+  description String   @db.Text
+  techStack   String   @map("tech_stack") @db.Text
+  githubUrl   String?  @map("github_url") @db.VarChar(500)
+  liveUrl     String?  @map("live_url") @db.VarChar(500)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("projects")
+}
+
+/// About table — stores the "About Me" section content
+model About {
+  id        Int      @id @default(autoincrement())
+  content   String   @db.Text
+  updatedAt DateTime @default(now()) @map("updated_at")
+
+  @@map("about")
+}
+
+/// Contacts table — stores contact form submissions
+model Contact {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(100)
+  email     String   @db.VarChar(200)
+  message   String   @db.Text
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("contacts")
+}
